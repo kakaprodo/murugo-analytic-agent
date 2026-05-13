@@ -134,13 +134,13 @@ class CliSamplingTest extends TestCase
     public function test_it_resets_sampling_after_each_task(): void
     {
         event(new CommandStarting('schedule:run', new StringInput(''), new NullOutput));
-        Artisan::command($command = fake()->name(), fn () => 0);
+        Artisan::command($command = fake()->name(), fn() => 0);
 
         Nightwatch::dontSample();
         event(new ScheduledTaskStarting($this->app[Schedule::class]->command($command)));
         $this->assertTrue(Nightwatch::sampling());
 
-        Artisan::command($command = fake()->name(), fn () => 0);
+        Artisan::command($command = fake()->name(), fn() => 0);
         event(new ScheduledTaskStarting($this->app[Schedule::class]->command($command)));
 
         $this->assertTrue(Nightwatch::sampling());
@@ -152,7 +152,7 @@ class CliSamplingTest extends TestCase
 
         $this->core->config['sampling']['scheduled_tasks'] = 0.5;
 
-        $this->app[Schedule::class]->call(fn () => 'schedule 1')->everyMinute();
+        $this->app[Schedule::class]->call(fn() => 'schedule 1')->everyMinute();
 
         $writes = 0;
         for ($i = 0; $i < 100; $i++) {
@@ -171,8 +171,8 @@ class CliSamplingTest extends TestCase
 
         $this->core->config['sampling']['scheduled_tasks'] = 0.5;
 
-        $this->app[Schedule::class]->call(fn () => 'schedule 1')->everyMinute()->tap(Sample::never());
-        $this->app[Schedule::class]->call(fn () => 'schedule 2')->everyMinute()->tap(Sample::always())->description('schedule 2');
+        $this->app[Schedule::class]->call(fn() => 'schedule 1')->everyMinute()->tap(Sample::never());
+        $this->app[Schedule::class]->call(fn() => 'schedule 2')->everyMinute()->tap(Sample::always())->description('schedule 2');
 
         $writes = 0;
         for ($i = 0; $i < 100; $i++) {
@@ -190,7 +190,7 @@ class CliSamplingTest extends TestCase
     public function test_it_does_not_sample_vendor_commands(string $command): void
     {
         $ingest = $this->fakeIngest();
-        Artisan::command($command, fn () => 0);
+        Artisan::command($command, fn() => 0);
 
         $status = Artisan::handle($input = new StringInput($command), new NullOutput);
         Artisan::terminate($input, $status);
@@ -202,7 +202,7 @@ class CliSamplingTest extends TestCase
     public function test_it_samples_vendor_commands_when_enabled(string $command): void
     {
         $ingest = $this->fakeIngest();
-        Artisan::command($command, fn () => 0);
+        Artisan::command($command, fn() => 0);
 
         Nightwatch::captureDefaultVendorCommands();
 
@@ -259,8 +259,8 @@ class CliSamplingTest extends TestCase
         yield ['inertia:start-ssr'];
         yield ['invoke-serialized-closure'];
         yield ['model:prune'];
-        yield ['nightwatch:agent'];
-        yield ['nightwatch:status'];
+        yield ['murugo-analytic:agent'];
+        yield ['murugo-analytic:status'];
         yield ['octane:status'];
         yield ['queue:monitor'];
         yield ['reverb:start'];

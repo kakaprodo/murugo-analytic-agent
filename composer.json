@@ -82,7 +82,7 @@
         "agent": [
             "Composer\\Config::disableProcessTimeout",
             "@build",
-            "@php vendor/bin/testbench nightwatch:agent"
+            "@php vendor/bin/testbench murugo-analytic:agent"
         ],
         "build": [
             "@php vendor/bin/testbench package:sync-skeleton || true",

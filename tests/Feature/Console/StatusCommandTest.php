@@ -12,7 +12,7 @@ class StatusCommandTest extends TestCase
     {
         $this->core->config['enabled'] = false;
 
-        $this->artisan('nightwatch:status')
+        $this->artisan('murugo-analytic:status')
             ->expectsOutputToContain('Nightwatch is disabled')
             ->assertExitCode(1)
             ->run();
@@ -20,7 +20,7 @@ class StatusCommandTest extends TestCase
 
     public function test_it_fails_when_ingest_throws_an_exception_while_pinging(): void
     {
-        $this->fakeIngest(fn ($ingest, $streams) => new class($ingest, $streams) extends FakeIngest
+        $this->fakeIngest(fn($ingest, $streams) => new class($ingest, $streams) extends FakeIngest
         {
             public function ping(): void
             {
@@ -28,7 +28,7 @@ class StatusCommandTest extends TestCase
             }
         });
 
-        $this->artisan('nightwatch:status')
+        $this->artisan('murugo-analytic:status')
             ->expectsOutputToContain('Whoops!')
             ->assertExitCode(1);
     }
@@ -37,7 +37,7 @@ class StatusCommandTest extends TestCase
     {
         $this->fakeIngest();
 
-        $this->artisan('nightwatch:status')
+        $this->artisan('murugo-analytic:status')
             ->expectsOutputToContain('The Nightwatch agent is running and accepting connections')
             ->assertExitCode(0);
     }

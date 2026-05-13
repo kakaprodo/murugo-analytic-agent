@@ -183,8 +183,8 @@ trait CapturesState
             'inertia:start-ssr',
             'invoke-serialized-closure',
             'model:prune',
-            'nightwatch:agent',
-            'nightwatch:status',
+            'murugo-analytic:agent',
+            'murugo-analytic:status',
             'octane:status',
             'queue:monitor',
             'reverb:start',
@@ -266,7 +266,7 @@ trait CapturesState
                 [$record, $resolver] = $this->sensor->exception($e, $handled);
 
                 foreach ($this->redactExceptionCallbacks as $callback) {
-                    $this->ignore(static fn () => ($callback)($record));
+                    $this->ignore(static fn() => ($callback)($record));
                 }
 
                 $this->ingest->write($resolver());
@@ -292,13 +292,13 @@ trait CapturesState
         [$record, $resolver] = $this->sensor->outgoingRequest($startMicrotime, $endMicrotime, $request, $response);
 
         foreach ($this->rejectOutgoingRequestCallbacks as $callback) {
-            if ($this->ignore(static fn () => ($callback)($record))) {
+            if ($this->ignore(static fn() => ($callback)($record))) {
                 return;
             }
         }
 
         foreach ($this->redactOutgoingRequestCallbacks as $callback) {
-            $this->ignore(static fn () => ($callback)($record));
+            $this->ignore(static fn() => ($callback)($record));
         }
 
         $this->ingest->write($resolver());
@@ -319,13 +319,13 @@ trait CapturesState
         [$record, $resolver] = $this->sensor->query($event, $trace);
 
         foreach ($this->rejectQueryCallbacks as $callback) {
-            if ($this->ignore(static fn () => ($callback)($record))) {
+            if ($this->ignore(static fn() => ($callback)($record))) {
                 return;
             }
         }
 
         foreach ($this->redactQueryCallbacks as $callback) {
-            $this->ignore(static fn () => ($callback)($record));
+            $this->ignore(static fn() => ($callback)($record));
         }
 
         $this->ingest->write($resolver());
@@ -349,7 +349,7 @@ trait CapturesState
         [$record, $resolver] = $queuedJob;
 
         foreach ($this->rejectQueuedJobCallbacks as $callback) {
-            if ($this->ignore(static fn () => ($callback)($record))) {
+            if ($this->ignore(static fn() => ($callback)($record))) {
                 return;
             }
         }
@@ -375,7 +375,7 @@ trait CapturesState
         [$record, $resolver] = $notification;
 
         foreach ($this->rejectNotificationCallbacks as $callback) {
-            if ($this->ignore(static fn () => ($callback)($record))) {
+            if ($this->ignore(static fn() => ($callback)($record))) {
                 return;
             }
         }
@@ -401,13 +401,13 @@ trait CapturesState
         [$record, $resolver] = $mail;
 
         foreach ($this->rejectMailCallbacks as $callback) {
-            if ($this->ignore(static fn () => ($callback)($record))) {
+            if ($this->ignore(static fn() => ($callback)($record))) {
                 return;
             }
         }
 
         foreach ($this->redactMailCallbacks as $callback) {
-            $this->ignore(static fn () => ($callback)($record));
+            $this->ignore(static fn() => ($callback)($record));
         }
 
         $this->ingest->write($resolver());
@@ -447,13 +447,13 @@ trait CapturesState
         }
 
         foreach ($this->rejectCacheEventCallbacks as $callback) {
-            if ($this->ignore(static fn () => ($callback)($record))) {
+            if ($this->ignore(static fn() => ($callback)($record))) {
                 return;
             }
         }
 
         foreach ($this->redactCacheEventCallbacks as $callback) {
-            $this->ignore(static fn () => ($callback)($record));
+            $this->ignore(static fn() => ($callback)($record));
         }
 
         $this->ingest->write($resolver());
@@ -507,7 +507,7 @@ trait CapturesState
         [$record, $resolver] = $this->sensor->request($request, $response);
 
         foreach ($this->redactRequestCallbacks as $callback) {
-            $this->ignore(static fn () => ($callback)($record));
+            $this->ignore(static fn() => ($callback)($record));
         }
 
         $this->ingest->write($resolver());
@@ -531,7 +531,7 @@ trait CapturesState
     public function captureRequestPreview(Request $request): void
     {
         $this->executionState->executionPreview = Str::tinyText(
-            $request->getMethod().' '.$request->getBaseUrl().$request->getPathInfo()
+            $request->getMethod() . ' ' . $request->getBaseUrl() . $request->getPathInfo()
         );
     }
 
@@ -544,7 +544,7 @@ trait CapturesState
         if ($this->executionState->routeAction === null) {
             $this->executionState->routeAction = $routeAction;
         } else {
-            $this->executionState->routeAction .= ', '.$routeAction;
+            $this->executionState->routeAction .= ', ' . $routeAction;
         }
     }
 
@@ -667,7 +667,7 @@ trait CapturesState
         [$record, $resolver] = $this->sensor->command($input, $status);
 
         foreach ($this->redactCommandCallbacks as $callback) {
-            $this->ignore(static fn () => ($callback)($record));
+            $this->ignore(static fn() => ($callback)($record));
         }
 
         $this->ingest->write($resolver());

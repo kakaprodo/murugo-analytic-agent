@@ -23,7 +23,7 @@ class GracefulCliOutputExceptionHandlerTest extends TestCase
         $this->assertLogMatches(<<<LOG
             {date} {error} An unhandled error occurred\.
             Whoops! in {$file}:{$line}
-            To see a full stack trace, pass the `-v` flag when calling the the agent command, e\.g\., `php artisan nightwatch:agent -v`
+            To see a full stack trace, pass the `-v` flag when calling the the agent command, e\.g\., `php artisan murugo-analytic:agent -v`
             LOG, $output->fetch());
     }
 
@@ -54,7 +54,7 @@ class GracefulCliOutputExceptionHandlerTest extends TestCase
         $this->assertLogMatches(<<<LOG
             {date} {warning} An unhandled error occurred while shutting down\.
             Whoops! in {$file}:{$line}
-            To see a full stack trace, pass the `-v` flag when calling the the agent command, e\.g\., `php artisan nightwatch:agent -v`
+            To see a full stack trace, pass the `-v` flag when calling the the agent command, e\.g\., `php artisan murugo-analytic:agent -v`
             This should not impact the operation of Nightwatch\.
             LOG, $output->fetch());
     }

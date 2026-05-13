@@ -63,13 +63,13 @@ final class GracefulCliOutputExceptionHandler implements ExceptionHandler
             : $output;
 
         $writeLine = $output instanceof StreamOutput
-            ? static fn (string $message) => fwrite_all($output->getStream(), $message.PHP_EOL)
-            : static fn (string $message) => $output->write($message.PHP_EOL);
+            ? static fn(string $message) => fwrite_all($output->getStream(), $message . PHP_EOL)
+            : static fn(string $message) => $output->write($message . PHP_EOL);
 
         if ($this->shuttingDown) {
-            $writeLine(date('Y-m-d H:i:s').' [WARNING] An unhandled error occurred while shutting down.');
+            $writeLine(date('Y-m-d H:i:s') . ' [WARNING] An unhandled error occurred while shutting down.');
         } else {
-            $writeLine(date('Y-m-d H:i:s').' [ERROR] An unhandled error occurred.');
+            $writeLine(date('Y-m-d H:i:s') . ' [ERROR] An unhandled error occurred.');
         }
 
         $writeLine("{$e->getMessage()} in {$e->getFile()}:{$e->getLine()}");
@@ -79,7 +79,7 @@ final class GracefulCliOutputExceptionHandler implements ExceptionHandler
                         Stack trace:
                         {$e->getTraceAsString()}
                         MESSAGE
-            : 'To see a full stack trace, pass the `-v` flag when calling the the agent command, e.g., `php artisan nightwatch:agent -v`');
+            : 'To see a full stack trace, pass the `-v` flag when calling the the agent command, e.g., `php artisan murugo-analytic:agent -v`');
 
         if ($this->shuttingDown) {
             $writeLine('This should not impact the operation of Nightwatch.');

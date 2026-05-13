@@ -15,7 +15,7 @@ class AgentCommandTest extends TestCase
     public function test_it_can_run_the_agent_command(): void
     {
         $output = '';
-        $process = Process::timeout(10)->start('vendor/bin/testbench nightwatch:agent');
+        $process = Process::timeout(10)->start('vendor/bin/testbench murugo-analytic:agent');
 
         try {
             $result = $process->wait(function ($type, $o) use (&$output, $process) {
@@ -41,7 +41,7 @@ class AgentCommandTest extends TestCase
                 $process->signal(SIGKILL);
             });
         } catch (ProcessTimedOutException $e) {
-            throw new RuntimeException('Failed to authenticate or stop the agent running. Output:'.PHP_EOL.$output, previous: $e);
+            throw new RuntimeException('Failed to authenticate or stop the agent running. Output:' . PHP_EOL . $output, previous: $e);
         }
 
         $this->assertStringContainsString('Authentication successful', $output);

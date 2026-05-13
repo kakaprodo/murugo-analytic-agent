@@ -12,13 +12,13 @@ use Throwable;
 /**
  * @internal
  */
-#[AsCommand(name: 'nightwatch:status', description: 'Get the current status of the Nightwatch agent.')]
+#[AsCommand(name: 'murugo-analytic:status', description: 'Get the current status of the Nightwatch agent.')]
 final class StatusCommand extends Command
 {
     /**
      * @var string
      */
-    protected $signature = 'nightwatch:status';
+    protected $signature = 'murugo-analytic:status';
 
     /**
      * @var string

@@ -13,13 +13,13 @@ use Throwable;
 /**
  * @internal
  */
-#[AsCommand(name: 'nightwatch:agent', description: 'Run the Nightwatch agent.')]
+#[AsCommand(name: 'murugo-analytic:agent', description: 'Run the Nightwatch agent.')]
 final class AgentCommand extends Command
 {
     /**
      * @var string
      */
-    protected $signature = 'nightwatch:agent
+    protected $signature = 'murugo-analytic:agent
         {--listen-on=}
         {--auth-connection-timeout=}
         {--auth-timeout=}

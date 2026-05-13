@@ -17,13 +17,13 @@ use function is_string;
 /**
  * @internal
  */
-#[AsCommand(name: 'nightwatch:deploy', description: 'Send deployment metadata to Nightwatch.')]
+#[AsCommand(name: 'murugo-analytic:deploy', description: 'Send deployment metadata to Nightwatch.')]
 final class DeployCommand extends Command
 {
     /**
      * @var string
      */
-    protected $signature = 'nightwatch:deploy
+    protected $signature = 'murugo-analytic:deploy
         {deploy? : A unique value for the deploy <comment>[default: `NIGHTWATCH_DEPLOY`]</comment>}
         {--ref= : The git ref (tag or hash) of the deploy}
         {--name= : The human-readable name of the deploy}
