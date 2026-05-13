@@ -1,6 +1,6 @@
 {
-    "name": "rwbuild/system-event-collection",
-    "description": "The wrapper for Laravel Nightwatch package.",
+    "name": "rwbuild/murugo-analytic-agent",
+    "description": "A wrapper on top of laravel nightwatch that collect system and user behavior events.",
     "keywords": [
         "laravel",
         "monitoring",
